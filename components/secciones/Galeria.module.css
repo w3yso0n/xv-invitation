@@ -1,0 +1,102 @@
+.cuadricula {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.miniatura {
+  all: unset;
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: zoom-in;
+  box-shadow: 0 0 0 1px var(--powder), 0 0 0 4px var(--pearl), 0 0 0 5px rgba(199, 181, 230, 0.7), var(--sombra);
+}
+
+.miniatura img {
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.miniatura:hover img { transform: scale(1.04); }
+
+.miniatura:focus-visible {
+  outline: 2px solid var(--steel-deep);
+  outline-offset: 7px;
+}
+
+/* ---------- lightbox ---------- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  display: grid;
+  place-items: center;
+  background: rgba(30, 44, 56, 0.92);
+  backdrop-filter: blur(6px);
+  animation: aparecer 0.3s ease both;
+  touch-action: pan-y;
+}
+
+.figura {
+  position: relative;
+  width: min(94vw, 760px);
+  height: min(78svh, 950px);
+  pointer-events: none;
+}
+
+.grande {
+  object-fit: contain;
+  animation: aparecer 0.35s ease both;
+}
+
+.contador {
+  position: absolute;
+  top: calc(18px + env(safe-area-inset-top));
+  left: 50%;
+  translate: -50% 0;
+  color: var(--pearl);
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+}
+
+.control {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(247, 249, 251, 0.4);
+  border-radius: 50%;
+  background: rgba(58, 82, 102, 0.6);
+  color: var(--pearl);
+  cursor: pointer;
+}
+
+.control svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.control:focus-visible {
+  outline: 2px solid var(--powder);
+  outline-offset: 2px;
+}
+
+.cerrar { top: calc(10px + env(safe-area-inset-top)); right: 12px; }
+.anterior { left: 10px; top: 50%; translate: 0 -50%; }
+.siguiente { right: 10px; top: 50%; translate: 0 -50%; }
+
+@keyframes aparecer {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

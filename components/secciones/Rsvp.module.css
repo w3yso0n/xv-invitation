@@ -1,0 +1,257 @@
+.tarjeta {
+  text-align: left;
+  padding: 28px 20px;
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.limite {
+  text-align: center;
+  font-family: var(--font-serif), Georgia, serif;
+  font-style: italic;
+  font-size: 1.1rem;
+}
+
+/* ---------- campos ---------- */
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.campo label {
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--slate);
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 1px solid var(--frost);
+  border-radius: 12px;
+  background: #fff;
+  font-size: 1rem; /* 16px evita el zoom automático en iOS */
+  font-weight: 400;
+  color: var(--slate);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.campo textarea { resize: vertical; }
+
+.campo input::placeholder,
+.campo textarea::placeholder { color: #6f8494; }
+
+.campo input:focus-visible,
+.campo select:focus-visible,
+.campo textarea:focus-visible {
+  outline: none;
+  border-color: var(--steel);
+  box-shadow: 0 0 0 3px rgba(148, 186, 209, 0.45);
+}
+
+/* ---------- Sí / No ---------- */
+.pregunta {
+  border: 0;
+}
+
+.pregunta legend {
+  width: 100%;
+  margin-bottom: 12px;
+  text-align: center;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1.4rem;
+  font-weight: 500;
+}
+
+.opciones {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.opcion {
+  min-height: 52px;
+  padding: 10px 12px;
+  border: 1px solid var(--cinderella);
+  border-radius: 14px;
+  background: #fff;
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--slate);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.opcion:active { transform: scale(0.98); }
+
+.opcion[aria-pressed="true"] {
+  background: var(--slate);
+  border-color: var(--slate);
+  color: var(--pearl);
+}
+
+/* ---------- bloque que se despliega (altura animada con grid 0fr → 1fr) ---------- */
+.plegable {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.5s ease, opacity 0.4s ease;
+  margin: -9px 0; /* compensa el gap del formulario cuando está cerrado */
+}
+
+.plegable[data-abierto="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  margin: 0;
+}
+
+.plegableInterior {
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 2px; /* deja ver el anillo de foco */
+}
+
+/* ---------- invitados ---------- */
+.invitados {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fila {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 8px;
+  align-items: center;
+  animation: fila 0.35s ease both;
+}
+
+/* El selector de edad va debajo del nombre en pantallas angostas */
+.fila > .campo:last-child { grid-column: 2; }
+
+@media (min-width: 440px) {
+  .fila { grid-template-columns: 28px 1fr 170px; }
+  .fila > .campo:last-child { grid-column: auto; }
+}
+
+.numero {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ice);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.resumen {
+  text-align: center;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  color: var(--slate);
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: var(--ice);
+}
+
+.extra {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.casilla {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.casilla input {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  accent-color: var(--slate);
+}
+
+.cumple {
+  display: grid;
+  grid-template-columns: 1fr 90px;
+  gap: 10px;
+  animation: fila 0.35s ease both;
+}
+
+/* ---------- honeypot ---------- */
+.trampa {
+  position: absolute;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* ---------- estados ---------- */
+.aviso {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1.15rem;
+}
+
+.yaConfirmaste {
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-size: 0.95rem;
+}
+
+.exito {
+  font-family: var(--font-script), cursive;
+  font-size: 3rem;
+  line-height: 1.2;
+  padding: 0 0.2em;
+}
+
+.error {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid #d7a9b4;
+  background: #fbf1f3;
+  color: #6b2f3c;
+  text-align: center;
+}
+
+.detalleError { font-size: 0.85rem; }
+
+@keyframes fila {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plegable { transition: none; }
+  .fila, .cumple { animation: none; }
+}

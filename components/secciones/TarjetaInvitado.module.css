@@ -1,0 +1,42 @@
+.seccion {
+  padding-top: 8px;
+}
+
+.tarjeta {
+  padding: 34px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.etiqueta {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  padding-left: 0.26em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.familia {
+  font-family: var(--font-script), cursive;
+  font-size: clamp(2.3rem, 11vw, 3rem);
+  line-height: 1.2;
+  color: var(--slate);
+  overflow-wrap: anywhere;
+}
+
+.separador {
+  color: var(--lilac-deep);
+  font-size: 0.8rem;
+}
+
+.lugares,
+.generico {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1.2rem;
+  font-style: italic;
+  line-height: 1.45;
+}

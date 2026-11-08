@@ -1,0 +1,272 @@
+/* ==========================================================
+   Paleta y estilos compartidos de la invitación
+   ========================================================== */
+:root {
+  --cinderella: #94bad1;
+  --powder: #b9d3e3;
+  --ice: #e4eef5;
+  --steel: #6e93ad;
+  --frost: #c9cfd4;
+  --slate: #3a5266;
+  --pearl: #f7f9fb;
+  --muted: #5e7688;
+  --lilac: #c7b5e6;
+
+  /* Versiones más oscuras para texto: mantienen contraste AA sobre fondos claros */
+  --steel-deep: #4c7290;
+  --lilac-deep: #7a64ad;
+
+  --ancho-contenido: 560px;
+  --radio: 18px;
+  --sombra: 0 18px 40px -26px rgba(58, 82, 102, 0.55);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100svh;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--slate);
+  background: var(--ice);
+  overflow-x: hidden;
+}
+
+/* Fondo fijo con degradados suaves; va en una capa aparte para no repintar al hacer scroll */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(55% 42% at 12% 6%, rgba(199, 181, 230, 0.34), transparent 70%),
+    radial-gradient(50% 40% at 90% 16%, rgba(185, 211, 227, 0.32), transparent 70%),
+    radial-gradient(60% 45% at 85% 70%, rgba(199, 181, 230, 0.22), transparent 70%),
+    radial-gradient(55% 40% at 8% 92%, rgba(148, 186, 209, 0.24), transparent 70%),
+    var(--ice);
+}
+
+img, svg { display: block; max-width: 100%; }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+
+a { color: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--steel-deep);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- estructura ---------- */
+.contenido {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--ancho-contenido);
+  margin: 0 auto;
+  padding: 0 20px 40px;
+}
+
+.seccion {
+  padding: 56px 0 8px;
+  text-align: center;
+}
+
+/* Títulos con líneas degradadas a los lados */
+.titulo-seccion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 28px;
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 500;
+  font-size: 1rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--slate);
+}
+
+.titulo-seccion > span {
+  /* Compensa el espacio que deja el letter-spacing al final */
+  padding-left: 0.3em;
+  text-wrap: balance;
+}
+
+.titulo-seccion::before,
+.titulo-seccion::after {
+  content: "";
+  flex: 1;
+  min-width: 24px;
+  max-width: 90px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--cinderella), var(--lilac));
+}
+
+.titulo-seccion::after {
+  background: linear-gradient(90deg, var(--lilac), var(--cinderella), transparent);
+}
+
+/* Tarjeta perla con marco doble fino: azul por fuera y lila por dentro */
+.tarjeta {
+  position: relative;
+  background: var(--pearl);
+  border: 1px solid var(--powder);
+  border-radius: var(--radio);
+  padding: 28px 22px;
+  box-shadow: var(--sombra);
+}
+
+.tarjeta::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(199, 181, 230, 0.75);
+  border-radius: calc(var(--radio) - 5px);
+  pointer-events: none;
+}
+
+.texto-suave { color: var(--muted); }
+
+/* ---------- botones ---------- */
+.boton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--slate);
+  color: var(--pearl);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 10px 22px -14px rgba(58, 82, 102, 0.9);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Brillo que cruza el botón cada 5 segundos */
+.boton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  transform: translateX(-120%);
+  animation: brillo 5s ease-in-out infinite;
+}
+
+.boton:hover { background: #2f4556; }
+.boton:active { transform: scale(0.97); }
+.boton:disabled { opacity: 0.6; cursor: default; }
+
+.boton svg { width: 18px; height: 18px; flex: none; }
+
+/* Variante clara con borde */
+.boton-claro {
+  background: var(--pearl);
+  color: var(--slate);
+  border: 1px solid var(--cinderella);
+  box-shadow: none;
+}
+
+.boton-claro:hover { background: #fff; }
+.boton-claro::after {
+  background: linear-gradient(110deg, transparent 30%, rgba(199, 181, 230, 0.35) 50%, transparent 70%);
+}
+
+.botones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+@keyframes brillo {
+  0%, 70% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+
+/* Texto en script con degradado animado azul → lila */
+.texto-degradado {
+  background: linear-gradient(100deg, var(--slate), var(--steel-deep), var(--lilac-deep), var(--steel-deep), var(--slate));
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: degradado 9s ease-in-out infinite;
+}
+
+@keyframes degradado {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* ---------- aparición al hacer scroll (useReveal agrega .in) ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- entrada del hero cuando se abre el sobre ---------- */
+[data-entrada] { opacity: 0; }
+
+html.abierta [data-entrada] {
+  animation: entrada 1s cubic-bezier(0.2, 0.7, 0.2, 1) var(--retraso, 0s) both;
+}
+
+@keyframes entrada {
+  from { opacity: 0; transform: translateY(18px); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+/* ---------- movimiento reducido ----------
+   Cada componente ajusta sus propias animaciones; aquí solo las compartidas.
+   No se usa una regla global para no alterar la portada del sobre. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { transform: none; transition: opacity 0.4s ease; }
+  html.abierta [data-entrada] { animation: aparecer-simple 0.5s ease both; }
+  .texto-degradado, .boton::after { animation: none; }
+}
+
+@keyframes aparecer-simple {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

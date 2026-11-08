@@ -1,0 +1,152 @@
+.capa {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  overflow: hidden;
+  pointer-events: none;
+  animation: aparecer 2s ease both;
+}
+
+.capa * { pointer-events: none; }
+
+/* Pausa todas las animaciones CSS cuando la pestaña está oculta */
+.capa[data-pausado="true"] *,
+.capa[data-pausado="true"] *::before,
+.capa[data-pausado="true"] *::after {
+  animation-play-state: paused !important;
+}
+
+/* ---------- mariposas ---------- */
+.mariposa {
+  position: absolute;
+  bottom: -60px;
+  width: var(--tam);
+  height: var(--tam);
+  opacity: 0;
+  animation: subir var(--dur) linear var(--ret) infinite;
+}
+
+.vaiven {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: vaiven 4.5s ease-in-out infinite alternate;
+}
+
+.mariposa svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 2px 4px rgba(110, 147, 173, 0.35));
+}
+
+.mariposa-a { fill: rgba(148, 186, 209, 0.75); }
+.mariposa-b { fill: rgba(199, 181, 230, 0.75); }
+.mariposa-c { fill: rgba(185, 211, 227, 0.85); }
+
+.alaIzq,
+.alaDer {
+  transform-box: view-box;
+  transform-origin: 20px 16px;
+  animation: aleteo 0.42s ease-in-out infinite alternate;
+}
+
+.cuerpo {
+  fill: none;
+  stroke: #6e93ad;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+@keyframes subir {
+  0% { transform: translateY(0); opacity: 0; }
+  8% { opacity: 0.85; }
+  90% { opacity: 0.85; }
+  100% { transform: translateY(calc(-100vh - 120px)); opacity: 0; }
+}
+
+@keyframes vaiven {
+  0% { transform: translateX(-26px) rotate(-12deg); }
+  100% { transform: translateX(26px) rotate(12deg); }
+}
+
+@keyframes aleteo {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0.45); }
+}
+
+/* ---------- pétalos ---------- */
+.petalo {
+  position: absolute;
+  top: -30px;
+  width: var(--tam);
+  height: var(--tam);
+  opacity: 0;
+  animation: caer var(--dur) linear var(--ret) infinite;
+}
+
+.petalo > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 80% 0 80% 0;
+  background: linear-gradient(135deg, rgba(247, 249, 251, 0.95), rgba(199, 181, 230, 0.7));
+  box-shadow: 0 1px 3px rgba(110, 147, 173, 0.3);
+  animation: girar 5s ease-in-out infinite alternate;
+}
+
+@keyframes caer {
+  0% { transform: translate(0, 0); opacity: 0; }
+  10% { opacity: 0.9; }
+  50% { transform: translate(40px, 50vh); }
+  90% { opacity: 0.8; }
+  100% { transform: translate(-20px, calc(100vh + 60px)); opacity: 0; }
+}
+
+@keyframes girar {
+  from { transform: rotate(0deg) rotateX(0deg); }
+  to { transform: rotate(220deg) rotateX(60deg); }
+}
+
+/* ---------- destellos ---------- */
+.destello {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  opacity: 0;
+  background: radial-gradient(circle, #fff 0 18%, rgba(199, 181, 230, 0.8) 30%, transparent 62%);
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  animation: titilar 4.2s ease-in-out var(--ret) infinite;
+}
+
+@keyframes titilar {
+  0%, 100% { opacity: 0; transform: scale(0.4) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.4) rotate(45deg); }
+}
+
+/* ---------- estrellas fugaces y chispas (las anima la Web Animations API) ---------- */
+.fugaz {
+  position: absolute;
+  width: 110px;
+  height: 2px;
+  border-radius: 2px;
+  transform-origin: left center;
+  background: linear-gradient(90deg, #fff, rgba(185, 211, 227, 0.8) 30%, transparent);
+  box-shadow: 0 0 6px rgba(199, 181, 230, 0.9);
+  opacity: 0;
+}
+
+.chispa {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  box-shadow: 0 0 8px currentColor;
+  color: #c7b5e6;
+  opacity: 0;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
