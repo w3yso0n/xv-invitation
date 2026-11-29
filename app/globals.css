@@ -677,9 +677,9 @@ a { color: inherit; text-decoration: none; }
 }
 
 .contador-unidad {
-  font-size: 0.6rem;
+  font-size: 0.7rem;
   font-weight: 500;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--dorado-profundo);
 }
@@ -687,7 +687,7 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 400px) {
   .contador { gap: 6px; }
   .contador-numero { font-size: 1.55rem; }
-  .contador-unidad { font-size: 0.52rem; letter-spacing: 0.08em; }
+  .contador-unidad { font-size: 0.66rem; letter-spacing: 0.04em; }
 }
 
 .reservar { margin-top: 24px; }
