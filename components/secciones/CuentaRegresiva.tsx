@@ -2,10 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { CONFIG } from "@/lib/config";
-import { inicioDelDiaEvento } from "@/lib/utilidades";
-import Revelar from "../Revelar";
-import Titulo from "../Titulo";
-import styles from "./CuentaRegresiva.module.css";
+import { enlaceGoogleCalendar, inicioDelDiaEvento } from "@/lib/utilidades";
+import { Calendario } from "../Iconos";
 
 type Estado =
   | { tipo: "cargando" }
@@ -49,9 +47,9 @@ export default function CuentaRegresiva() {
 
   if (estado.tipo === "pasado") {
     return (
-      <Revelar>
-        <p className={`${styles.mensaje} texto-degradado`}>{t.gracias}</p>
-      </Revelar>
+      <div className="cuenta">
+        <p className="cuenta-mensaje">{t.gracias}</p>
+      </div>
     );
   }
 
@@ -59,23 +57,32 @@ export default function CuentaRegresiva() {
   const mostrarContador = estado.tipo !== "hoy" || partes !== null;
 
   return (
-    <Revelar>
-      {estado.tipo === "hoy" ? (
-        <p className={`${styles.mensaje} texto-degradado`} role="status">{t.hoy}</p>
-      ) : (
-        <Titulo>{t.titulo}</Titulo>
-      )}
-
-      {mostrarContador && (
-        <div className={styles.contador} role="timer" aria-live="off">
-          {t.unidades.map((unidad, i) => (
-            <div key={unidad} className={styles.celda}>
-              <span className={styles.numero}>{partes ? (i === 0 ? partes[0] : dos(partes[i])) : "–"}</span>
-              <span className={styles.unidad}>{unidad}</span>
-            </div>
-          ))}
+    <>
+      <div className="cuenta">
+        {estado.tipo === "hoy" ? (
+          <p className="cuenta-mensaje" role="status">{t.hoy}</p>
+        ) : (
+          <p className="cuenta-titulo">{t.titulo}</p>
+        )}
+        {mostrarContador && (
+          <div className="contador" role="timer" aria-live="off">
+            {t.unidades.map((unidad, i) => (
+              <div key={unidad} className="contador-celda">
+                <span className="contador-numero">{partes ? (i === 0 ? partes[0] : dos(partes[i])) : "–"}</span>
+                <span className="contador-unidad">{unidad}</span>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+      {estado.tipo !== "hoy" && (
+        <div className="botones reservar">
+          <a className="boton" href={enlaceGoogleCalendar(CONFIG.urlSitio)} target="_blank" rel="noopener noreferrer">
+            <Calendario />
+            {t.reservar}
+          </a>
         </div>
       )}
-    </Revelar>
+    </>
   );
 }

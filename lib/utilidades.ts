@@ -2,7 +2,7 @@
  * Funciones puras que usan tanto el navegador como el servidor.
  * No dependen de React ni de Node, por eso se pueden importar en cualquier lado.
  */
-import { CONFIG } from "./config";
+import { CONFIG, type Lugar } from "./config";
 
 export const MAX_LUGARES = 20;
 export const MAX_TEXTO_FAMILIA = 50;
@@ -112,19 +112,16 @@ export function contenidoIcs(urlInvitacion = ""): string {
   return lineas.join("\r\n");
 }
 
-export function enlaceGoogleMaps(): string {
-  const { lat, lng } = CONFIG.lugar;
-  return `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
+/** Enlace de Google Maps que busca el lugar por nombre y dirección */
+export function enlaceGoogleMaps(lugar: Lugar): string {
+  const consulta = lugar.busquedaMapa || `${lugar.nombre}, ${lugar.direccion}`;
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(consulta)}`;
 }
 
-export function enlaceWaze(): string {
-  const { lat, lng } = CONFIG.lugar;
-  return `https://waze.com/ul?ll=${lat},${lng}&navigate=yes`;
-}
-
-export function enlaceMapaEmbebido(): string {
-  const { lat, lng } = CONFIG.lugar;
-  return `https://maps.google.com/maps?q=${lat},${lng}&z=16&output=embed`;
+/** Mapa de Google Maps para insertar en un iframe (no necesita API key) */
+export function enlaceMapaEmbebido(lugar: Lugar): string {
+  const consulta = lugar.busquedaMapa || `${lugar.nombre}, ${lugar.direccion}`;
+  return `https://maps.google.com/maps?q=${encodeURIComponent(consulta)}&z=16&output=embed`;
 }
 
 /** Nombre del mes del evento, por ejemplo "diciembre" */

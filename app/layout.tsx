@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Jost, Pinyon_Script } from "next/font/google";
+import { Cormorant_Garamond, Great_Vibes, Poppins } from "next/font/google";
 import { CONFIG } from "@/lib/config";
 import "./globals.css";
 
-const script = Pinyon_Script({ weight: "400", subsets: ["latin"], variable: "--font-script" });
+const script = Great_Vibes({ weight: "400", subsets: ["latin"], variable: "--font-script" });
 const serif = Cormorant_Garamond({ weight: ["300", "400", "500", "600"], style: ["normal", "italic"], subsets: ["latin"], variable: "--font-serif" });
-const sans = Jost({ weight: ["300", "400", "500"], subsets: ["latin"], variable: "--font-sans" });
+const sans = Poppins({ weight: ["300", "400", "500", "600"], subsets: ["latin"], variable: "--font-sans" });
 
 /** Dirección base para las imágenes de Open Graph */
 function urlBase(): URL {
@@ -36,16 +36,16 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#E4EEF5",
+  themeColor: "#FAF6EF",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es" className={`${script.variable} ${serif.variable} ${sans.variable}`}>
       <body>
-        {/* Sin JavaScript no hay sobre ni animaciones: se muestra todo directamente */}
+        {/* Sin JavaScript no hay portada ni animaciones: se muestra todo directamente */}
         <noscript>
-          <style>{"[data-entrada],.reveal{opacity:1!important;transform:none!important}header svg *{stroke-dashoffset:0!important}"}</style>
+          <style>{".portada{display:none!important}html body{overflow:auto!important}.reveal .contenedor{opacity:1!important;transform:none!important}"}</style>
         </noscript>
         {children}
       </body>

@@ -1,42 +1,52 @@
+import { CONFIG } from "@/lib/config";
 import Invitacion from "@/components/Invitacion";
+import Divisor from "@/components/Ondas";
+import { Camara, Copas, Corazon, Iglesia, Libro, Sobre, Vestido } from "@/components/Iconos";
 import Hero from "@/components/secciones/Hero";
 import TarjetaInvitado from "@/components/secciones/TarjetaInvitado";
-import Retrato from "@/components/secciones/Retrato";
-import Frase from "@/components/secciones/Frase";
-import Padres from "@/components/secciones/Padres";
-import CuentaRegresiva from "@/components/secciones/CuentaRegresiva";
-import Cronograma from "@/components/secciones/Cronograma";
-import Ubicacion from "@/components/secciones/Ubicacion";
+import Historia from "@/components/secciones/Historia";
+import Bendicion from "@/components/secciones/Bendicion";
+import Evento from "@/components/secciones/Evento";
 import Vestimenta from "@/components/secciones/Vestimenta";
-import Galeria from "@/components/secciones/Galeria";
-import Regalos from "@/components/secciones/Regalos";
+import Sobres from "@/components/secciones/Sobres";
 import Rsvp from "@/components/secciones/Rsvp";
-import Calendario from "@/components/secciones/Calendario";
-import Pie from "@/components/secciones/Pie";
+import Carrusel from "@/components/secciones/Carrusel";
+import Album from "@/components/secciones/Album";
+import Cierre from "@/components/secciones/Cierre";
 
 /**
  * Página principal (componente de servidor).
- * <Invitacion> muestra el sobre encima; las secciones se renderizan detrás.
+ * <Invitacion> muestra la portada encima; las secciones se renderizan detrás.
+ *
+ * Orden: portada · bienvenida · cuenta regresiva · historia · bendición · eucaristía ·
+ * recepción · vestimenta (color reservado) · lluvia de sobres · confirmación · galería · álbum · cierre
  */
 export default function Page() {
   return (
     <Invitacion>
-      <main className="contenido">
+      <main>
         <Hero />
         <TarjetaInvitado />
-        <Retrato />
-        <Frase />
-        <Padres />
-        <CuentaRegresiva />
-        <Cronograma />
-        <Ubicacion />
+        <Divisor icono={<Libro />} />
+        <Historia />
+        <Divisor icono={<Corazon />} />
+        <Bendicion />
+        <Divisor icono={<Iglesia />} />
+        <Evento lugar={CONFIG.misa} variante="misa" />
+        <Divisor icono={<Copas />} />
+        <Evento lugar={CONFIG.recepcion} variante="recepcion" />
+        <Divisor icono={<Vestido />} />
         <Vestimenta />
-        <Galeria />
-        <Regalos />
+        <Divisor icono={<Sobre />} />
+        <Sobres />
+        <Divisor />
         <Rsvp />
-        <Calendario />
-        <Pie />
+        <Divisor />
+        <Carrusel />
+        <Divisor icono={<Camara />} />
+        <Album />
       </main>
+      <Cierre />
     </Invitacion>
   );
 }

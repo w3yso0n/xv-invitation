@@ -93,7 +93,7 @@ function IconoWhatsapp() {
    ========================================================== */
 export default function Rsvp() {
   return (
-    <Revelar id="confirmar" etiqueta={t.titulo}>
+    <Revelar id="confirmar" etiqueta={t.titulo} className="seccion-rsvp">
       <Titulo>{t.titulo}</Titulo>
       <div className={`tarjeta ${styles.tarjeta}`}>
         {/* Mientras se leen los parámetros del link se muestra el formulario genérico */}
