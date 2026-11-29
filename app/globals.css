@@ -1222,3 +1222,41 @@ a { color: inherit; text-decoration: none; }
   height: 100%;
   border: 0;
 }
+
+/* ---------- fotos en arco (historia y eventos) ---------- */
+.foto-arco {
+  display: block;
+  width: min(220px, 62%);
+  aspect-ratio: 3 / 4;
+  margin: 0 auto 26px;
+  object-fit: cover;
+  object-position: center 30%;
+  border-radius: 999px 999px 18px 18px;
+  border: 4px solid var(--blanco);
+  outline: 1px solid var(--dorado-claro);
+  outline-offset: 4px;
+  box-shadow: 0 22px 40px -20px rgba(38, 58, 92, 0.6);
+}
+
+.foto-arco-evento { margin-top: -8px; margin-bottom: 30px; }
+.evento-recepcion .foto-arco { border-color: var(--dorado-claro); outline-color: rgba(220, 194, 142, 0.5); }
+
+/* ---------- foto de fondo del cierre ---------- */
+.cierre-fondo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-size: cover;
+  background-position: center 35%;
+  opacity: 0.28;
+  filter: saturate(0.7);
+}
+
+.cierre-fondo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(38, 58, 92, 0.6) 0%, rgba(38, 58, 92, 0.2) 40%, rgba(38, 58, 92, 0.85) 100%);
+}
+
+.cierre-foto { object-position: center 25%; }

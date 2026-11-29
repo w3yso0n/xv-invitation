@@ -18,6 +18,8 @@ export type Lugar = {
   busquedaMapa?: string;
   /** Mensaje opcional bajo la tarjeta */
   mensaje?: string;
+  /** Foto en arco sobre la tarjeta (dentro de /public). Opcional */
+  foto?: string;
 };
 
 export type Configuracion = {
@@ -51,6 +53,8 @@ export type Configuracion = {
   musica: string;
   /** Foto de la portada (pantalla de entrada y primera sección) */
   portada: string;
+  /** Fotos que se reutilizan en otras secciones (rutas dentro de /public) */
+  fotos: { historia: string; cierre: string; cierreFondo: string };
   galeria: string[];
   /** Dirección pública del sitio, sin diagonal final. Se usa en los links y en Open Graph */
   urlSitio: string;
@@ -123,6 +127,7 @@ const misa: Lugar = {
   nombre: "Parroquia Virgen de Guadalupe Madre de los Mexicanos",
   direccion: "José López Portillo No. 255, Col. El Briseño, Zapopan, Jalisco",
   hora: "4:00 pm",
+  foto: "/carrousel/03-elegante.jpeg",
   mensaje: "Para mí es muy importante dar gracias a Dios por estos quince años. Te invito a acompañarme en este momento tan especial.",
 };
 
@@ -131,6 +136,7 @@ const recepcion: Lugar = {
   nombre: "Terraza Jardín Camelias",
   direccion: "C. José María Morelos 496, San Pedro Tlaquepaque, Jalisco",
   hora: "6:00 pm",
+  foto: "/carrousel/08-bengalas.jpeg",
   mensaje: "Después de la ceremonia, celebremos juntos una noche llena de música, alegría y momentos inolvidables.",
 };
 
@@ -164,13 +170,23 @@ export const CONFIG: Configuracion = {
   whatsappOrganizador: "523300000000",
   musica: "/musica.aac",
   portada: "/img/portada.webp",
+  fotos: {
+    historia: "/carrousel/05-pastel-recostada.jpeg",
+    cierre: "/carrousel/07-bengala.jpeg",
+    cierreFondo: "/carrousel/06-de-espaldas.jpeg",
+  },
   galeria: [
-    "/img/portada.webp",
-    "/img/galeria-2.webp",
-    "/img/galeria-3.webp",
-    "/img/galeria-4.webp",
-    "/img/galeria-5.webp",
-    "/img/galeria-6.webp",
+    "/carrousel/01-corazones.jpeg",
+    "/carrousel/07-bengala.jpeg",
+    "/carrousel/04-pastel-sentada.jpeg",
+    "/carrousel/02-salto.jpeg",
+    "/carrousel/10-pastel-de-pie.jpeg",
+    "/carrousel/03-elegante.jpeg",
+    "/carrousel/09-pastel-sonrisa.jpeg",
+    "/carrousel/08-bengalas.jpeg",
+    "/carrousel/11-numeros.jpeg",
+    "/carrousel/05-pastel-recostada.jpeg",
+    "/carrousel/06-de-espaldas.jpeg",
   ],
   urlSitio: "",
   lugaresSinLink: 4,

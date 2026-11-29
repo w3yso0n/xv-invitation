@@ -9,6 +9,10 @@ export default function Historia() {
       <span className="eyebrow">Quince años de recuerdos</span>
       <Titulo>{CONFIG.textos.historia.titulo}</Titulo>
       <div className="tarjeta">
+        {CONFIG.fotos.historia && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img className="foto-arco" src={CONFIG.fotos.historia} alt={`${CONFIG.nombre} con su pastel de XV años`} loading="lazy" />
+        )}
         {parrafos.map((p) => (
           <p key={p.slice(0, 24)} className="parrafo-serif">{p}</p>
         ))}
