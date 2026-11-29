@@ -164,7 +164,7 @@ export const CONFIG: Configuracion = {
   },
   sobres:
     "Tu presencia es mi mayor regalo. Si deseas tener un detalle conmigo, habrá lluvia de sobres el día del evento.",
-  drive: "", // pega aquí el link de la carpeta de Google Drive
+  drive: "https://drive.google.com/drive/folders/1JL5_qm3HnlxhrlDHBJku6aZm6DNr1uLi",
   hashtag: "#MisXVNathaly",
   cierre: "Gracias por ser parte de este sueño. ¡Te espero!",
   whatsappOrganizador: "523300000000",
