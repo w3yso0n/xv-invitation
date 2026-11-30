@@ -152,7 +152,7 @@ export const CONFIG: Configuracion = {
     "Hace 15 años comenzó la aventura más bonita de mi vida, crecí rodeada de amor, aprendiendo que los pequeños momentos se convierten en los recuerdos más grandes, cada abrazo, cada consejo y cada risa forman parte de la historia que hoy me hace ser quien soy.\n\n" +
     "Durante mucho tiempo imaginé este momento, sin saber lo emocionante que sería verlo llegar. Cumplir XV años es mucho más que crecer; es comenzar a escribir nuevas páginas de mi historia y hoy quiero compartir esta alegría contigo.\n\n" +
     "¡Te espero para celebrar una noche que quedará para siempre en mi corazón!",
-  padres: [], // vacío = solo se muestran los padrinos
+  padres: ["Ricardo García Pérez"], // vacío = solo se muestran los padrinos
   padrinos: ["Ana Belén García Pérez", "Ricardo Gómez López"],
   misa,
   recepcion,
@@ -167,7 +167,7 @@ export const CONFIG: Configuracion = {
   drive: "https://drive.google.com/drive/folders/1JL5_qm3HnlxhrlDHBJku6aZm6DNr1uLi",
   hashtag: "#MisXVNathaly",
   cierre: "Gracias por ser parte de este sueño. ¡Te espero!",
-  whatsappOrganizador: "523300000000",
+  whatsappOrganizador: "523327060737",
   musica: "/musica.aac",
   portada: "/img/portada.webp",
   fotos: {
@@ -216,7 +216,7 @@ export const CONFIG: Configuracion = {
       reservar: "Reserva la fecha",
     },
     historia: { titulo: "Mi historia" },
-    padres: { titulo: "Con la bendición de", subPadres: "Mis padres", subPadrinos: "Mis padrinos" },
+    padres: { titulo: "Con la bendición de", subPadres: "Papá", subPadrinos: "Mis padrinos" },
     verMapa: "Ver mapa",
     vestimenta: { titulo: "Código de vestimenta", reservado: "Color reservado" },
     sobres: { titulo: "Lluvia de sobres" },

@@ -866,9 +866,11 @@ a { color: inherit; text-decoration: none; }
   line-height: 1.65;
 }
 
-/* Misa: foto difuminada con velo hueso → plumbago */
-.evento-misa .evento-titulo { color: var(--azul); }
-.evento-misa .fondo-foto {
+/* Misa y recepción: foto difuminada con velo hueso → plumbago */
+.evento-misa .evento-titulo,
+.evento-recepcion .evento-titulo { color: var(--azul); }
+.evento-misa .fondo-foto,
+.evento-recepcion .fondo-foto {
   position: absolute;
   inset: -30px;
   background-size: cover;
@@ -877,18 +879,16 @@ a { color: inherit; text-decoration: none; }
   transform: scale(1.08);
 }
 
-.evento-misa .fondo-velo {
+.evento-misa .fondo-velo,
+.evento-recepcion .fondo-velo {
   position: absolute;
   inset: 0;
   background: linear-gradient(170deg, rgba(250, 246, 239, 0.86) 0%, rgba(242, 234, 220, 0.78) 50%, rgba(201, 214, 232, 0.8) 100%);
 }
 
-.evento-misa .evento-mensaje { color: var(--azul-tinta); }
+.evento-misa .evento-mensaje,
+.evento-recepcion .evento-mensaje { color: var(--azul-tinta); }
 
-/* Recepción: noche azul con burbujas doradas */
-.evento-recepcion { background: linear-gradient(170deg, #3b5680 0%, var(--azul-noche) 100%); }
-.evento-recepcion .evento-titulo { color: var(--hueso); }
-.evento-recepcion .evento-mensaje { color: var(--plumbago-claro); }
 
 .burbujas span {
   position: absolute;
@@ -1239,7 +1239,6 @@ a { color: inherit; text-decoration: none; }
 }
 
 .foto-arco-evento { margin-top: -8px; margin-bottom: 30px; }
-.evento-recepcion .foto-arco { border-color: var(--dorado-claro); outline-color: rgba(220, 194, 142, 0.5); }
 
 /* ---------- foto de fondo del cierre ---------- */
 .cierre-fondo {

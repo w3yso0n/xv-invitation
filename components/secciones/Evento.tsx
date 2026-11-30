@@ -5,18 +5,11 @@ import Revelar from "../Revelar";
 
 type Variante = "misa" | "recepcion";
 
-function Fondo({ variante, foto }: { variante: Variante; foto?: string }) {
-  if (variante === "misa") {
-    return (
-      <div className="fondo">
-        <div className="fondo-foto" style={{ backgroundImage: `url(${foto || CONFIG.portada})` }} />
-        <div className="fondo-velo" />
-      </div>
-    );
-  }
+function Fondo({ foto }: { foto?: string }) {
   return (
-    <div className="fondo burbujas" aria-hidden="true">
-      <span /><span /><span /><span /><span /><span /><span />
+    <div className="fondo">
+      <div className="fondo-foto" style={{ backgroundImage: `url(${foto || CONFIG.portada})` }} />
+      <div className="fondo-velo" />
     </div>
   );
 }
@@ -24,7 +17,7 @@ function Fondo({ variante, foto }: { variante: Variante; foto?: string }) {
 /** Tarjeta de la misa o de la recepción */
 export default function Evento({ lugar, variante }: { lugar: Lugar; variante: Variante }) {
   return (
-    <Revelar id={variante} className={`evento-${variante}`} fondo={<Fondo variante={variante} foto={lugar.foto} />}>
+    <Revelar id={variante} className={`evento-${variante}`} fondo={<Fondo foto={lugar.foto} />}>
       <h2 className="evento-titulo">{lugar.titulo}</h2>
       {lugar.foto && (
         // eslint-disable-next-line @next/next/no-img-element
