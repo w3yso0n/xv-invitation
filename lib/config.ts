@@ -216,7 +216,7 @@ export const CONFIG: Configuracion = {
       reservar: "Reserva la fecha",
     },
     historia: { titulo: "Mi historia" },
-    padres: { titulo: "Con la bendición de", subPadres: "Papá", subPadrinos: "Mis padrinos" },
+    padres: { titulo: "Con la bendición de", subPadres: "Mi papá", subPadrinos: "Mis padrinos" },
     verMapa: "Ver mapa",
     vestimenta: { titulo: "Código de vestimenta", reservado: "Color reservado" },
     sobres: { titulo: "Lluvia de sobres" },
