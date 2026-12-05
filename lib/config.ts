@@ -127,7 +127,7 @@ const misa: Lugar = {
   nombre: "Parroquia Virgen de Guadalupe Madre de los Mexicanos",
   direccion: "José López Portillo No. 255, Col. El Briseño, Zapopan, Jalisco",
   hora: "4:00 pm",
-  foto: "/carrousel/03-elegante.jpeg",
+  foto: "/img/eucaristia.jpeg",
   mensaje: "Para mí es muy importante dar gracias a Dios por estos quince años. Te invito a acompañarme en este momento tan especial.",
 };
 
